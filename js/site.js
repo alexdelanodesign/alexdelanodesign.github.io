@@ -1,0 +1,246 @@
+/* =============================================================
+   SITE BEHAVIOR: you shouldn't need to edit this to add content.
+   ============================================================= */
+(function () {
+  const SITE = window.SITE;
+  const PAGES = { design: "design.html", film: "film.html", home: "index.html" };
+
+  const icon = {
+    arrowRight: '<svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg>',
+    arrowLeft: '<svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg>',
+    sort: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2v12M1.5 11l3 3 3-3M11.5 14V2M8.5 5l3-3 3 3"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'
+  };
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  /* ---------- build a section page (Design or Art + Film) ---------- */
+  function sectionMarkup(key, preview) {
+    const sec = SITE.sections[key];
+    const other = key === "design" ? "film" : "design";
+    const logos = SITE.logos.map((l) => `<span>${esc(l)}</span>`).join("");
+    const leftIsCurrent = key === "design";
+
+    return `
+      <div class="cat${preview ? " is-preview" : ""}" data-section="${key}">
+        <div class="topline"></div>
+        <a class="home-link" href="${PAGES.home}" aria-label="Home">${icon.heart}</a>
+        <a class="email" href="mailto:${SITE.email}">${esc(SITE.email)}</a>
+
+        <div class="marquee" aria-label="Companies I've worked with">
+          <div class="marquee-track">${logos}</div>
+          <div class="marquee-track" aria-hidden="true">${logos}</div>
+        </div>
+
+        <main class="cat-main">
+          <header class="cat-head">
+            <h1>${esc(sec.title)}</h1>
+            <p>${esc(sec.intro)}</p>
+          </header>
+
+          <div class="toolbar">
+            <div class="tabs" role="tablist" aria-label="Filter projects">
+              ${sec.tabs.map((t, i) => `<button class="tab" role="tab" data-tab="${t.id}" aria-selected="${i === 0}">${esc(t.label)}</button>`).join("")}
+            </div>
+            <div class="sort">
+              <button class="sort-btn" aria-haspopup="true" aria-expanded="false">${icon.sort}<span>Sort: <span class="sort-current">Featured</span></span></button>
+              <div class="sort-menu" role="menu">
+                <button role="menuitemradio" data-sort="featured" aria-checked="true">Featured</button>
+                <button role="menuitemradio" data-sort="newest" aria-checked="false">Newest first</button>
+                <button role="menuitemradio" data-sort="oldest" aria-checked="false">Oldest first</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid"></div>
+        </main>
+
+        <a class="side side--left${leftIsCurrent ? " is-current" : ""}" href="${PAGES.design}" data-go="design" ${leftIsCurrent ? 'aria-current="page"' : ""}>
+          <span class="vlabel vlabel--left">Design</span>
+          ${leftIsCurrent ? "" : `<span class="side-arrow">${icon.arrowRight}</span>`}
+        </a>
+        <a class="side side--right${!leftIsCurrent ? " is-current" : ""}" href="${PAGES.film}" data-go="film" ${!leftIsCurrent ? 'aria-current="page"' : ""}>
+          <span class="vlabel">Art + Film</span>
+          ${!leftIsCurrent ? "" : `<span class="side-arrow">${icon.arrowLeft}</span>`}
+        </a>
+
+        ${preview ? "" : `
+        <nav class="mobile-nav" aria-label="Sections">
+          <a href="${PAGES.design}" data-go="design" ${key === "design" ? 'aria-current="page"' : ""}>Design</a>
+          <a href="${PAGES.film}" data-go="film" ${key === "film" ? 'aria-current="page"' : ""}>Art + Film</a>
+        </nav>`}
+      </div>`;
+  }
+
+  function cardMarkup(p) {
+    const img = p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : "";
+    return `
+      <a class="card" href="#${esc(p.id)}" aria-label="${esc(p.title)}, ${esc(p.client)}">
+        <div class="card-img">${img}</div>
+        <div class="card-cap">
+          <div><p class="card-title">${esc(p.title)}</p><p class="card-client">${esc(p.client)}</p></div>
+          <span class="card-go">${icon.arrowRight}</span>
+        </div>
+      </a>`;
+  }
+
+  function sortProjects(list, mode) {
+    const l = list.slice();
+    if (mode === "newest") return l.sort((a, b) => b.year - a.year);
+    if (mode === "oldest") return l.sort((a, b) => a.year - b.year);
+    // featured: featured ones in their set order, then everything else newest first
+    return l.sort((a, b) => {
+      if (a.featured !== b.featured) return a.featured ? -1 : 1;
+      if (a.featured) return (a.order || 99) - (b.order || 99);
+      return b.year - a.year;
+    });
+  }
+
+  function renderGrid(root, key, tab, mode) {
+    let list = SITE.projects.filter((p) => p.section === key);
+    if (tab !== "all") list = list.filter((p) => p.tags.includes(tab));
+    list = sortProjects(list, mode);
+    const grid = root.querySelector(".grid");
+    if (!list.length) { grid.innerHTML = '<p class="empty">Nothing here yet.</p>'; return; }
+    const cols = [[], []];
+    list.forEach((p, i) => cols[i % 2].push(cardMarkup(p)));
+    grid.innerHTML = cols.map((c) => `<div class="col">${c.join("")}</div>`).join("");
+  }
+
+  function buildSection(container, key, preview) {
+    container.innerHTML = sectionMarkup(key, preview);
+    const root = container.querySelector(".cat");
+    const state = { tab: "all", sort: "featured" };
+    renderGrid(root, key, state.tab, state.sort);
+    if (preview) return root;
+
+    root.querySelectorAll(".tab").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        root.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", b === btn));
+        state.tab = btn.dataset.tab;
+        renderGrid(root, key, state.tab, state.sort);
+      })
+    );
+
+    const sortBtn = root.querySelector(".sort-btn");
+    const menu = root.querySelector(".sort-menu");
+    const closeMenu = () => { menu.classList.remove("open"); sortBtn.setAttribute("aria-expanded", "false"); };
+    sortBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = menu.classList.toggle("open");
+      sortBtn.setAttribute("aria-expanded", open);
+    });
+    menu.querySelectorAll("button").forEach((b) =>
+      b.addEventListener("click", () => {
+        menu.querySelectorAll("button").forEach((x) => x.setAttribute("aria-checked", x === b));
+        state.sort = b.dataset.sort;
+        root.querySelector(".sort-current").textContent = b.textContent;
+        renderGrid(root, key, state.tab, state.sort);
+        closeMenu();
+      })
+    );
+    document.addEventListener("click", closeMenu);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
+
+    // slide between Design and Art + Film
+    root.querySelectorAll("[data-go]").forEach((a) =>
+      a.addEventListener("click", (e) => {
+        const dest = a.dataset.go;
+        if (dest === key) { e.preventDefault(); return; }
+        e.preventDefault();
+        const towardRight = dest === "film";
+        try { sessionStorage.setItem("enterFrom", towardRight ? "right" : "left"); } catch (_) {}
+        root.classList.add(towardRight ? "page-exit-left" : "page-exit-right");
+        setTimeout(() => (location.href = a.getAttribute("href")), 380);
+      })
+    );
+
+    try {
+      const from = sessionStorage.getItem("enterFrom");
+      if (from) { root.classList.add(from === "right" ? "page-enter-right" : "page-enter-left"); sessionStorage.removeItem("enterFrom"); }
+    } catch (_) {}
+
+    return root;
+  }
+
+  /* ---------- home page slide ---------- */
+  function initHome() {
+    const home = document.querySelector(".home");
+    const blue = home.querySelector(".home-blue");
+    const panels = { design: home.querySelector(".reveal--left"), film: home.querySelector(".reveal--right") };
+    buildSection(panels.design.querySelector(".reveal-inner"), "design", true);
+    buildSection(panels.film.querySelector(".reveal-inner"), "film", true);
+
+    const canHover = window.matchMedia("(hover: hover)").matches;
+    let going = false;
+
+    function setOpen(side, amount) {
+      // amount: 0 (closed) to 1 (fully open), as share of the window width
+      const w = window.innerWidth;
+      const gutter = parseFloat(getComputedStyle(blue).left) || 0;
+      const px = Math.round(w * amount);
+      panels.design.style.width = side === "design" ? px + "px" : "0px";
+      panels.film.style.width = side === "film" ? px + "px" : "0px";
+      const shift = side ? Math.max(0, px - gutter) : 0;
+      blue.style.transform = side === "design" ? `translateX(${shift}px)` : side === "film" ? `translateX(${-shift}px)` : "";
+    }
+    const peek = (side) => { if (!going) setOpen(side, 0.5); };
+    const close = () => { if (!going) setOpen(null, 0); };
+    function go(side) {
+      if (going) return;
+      going = true;
+      setOpen(side, 1);
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setTimeout(() => (location.href = PAGES[side]), reduce ? 0 : 760);
+    }
+
+    home.querySelectorAll("[data-side]").forEach((el) => {
+      const side = el.dataset.side;
+      if (canHover) {
+        el.addEventListener("mouseenter", () => peek(side));
+        el.addEventListener("mouseleave", (e) => {
+          // stay open while moving from the tab into its panel
+          if (e.relatedTarget && (panels[side].contains(e.relatedTarget) || e.relatedTarget.closest?.(`[data-side="${side}"]`))) return;
+          close();
+        });
+      }
+      el.addEventListener("focus", () => peek(side));
+      el.addEventListener("blur", close);
+      el.addEventListener("click", (e) => { e.preventDefault(); go(side); });
+    });
+
+    // coming back with the browser's Back button: reset
+    window.addEventListener("pageshow", () => { going = false; setOpen(null, 0); });
+    window.addEventListener("resize", close);
+  }
+
+  /* ---------- easter egg: type "pink" anywhere ---------- */
+  function initEgg() {
+    let typed = "";
+    document.addEventListener("keydown", (e) => {
+      if (e.key.length !== 1) return;
+      typed = (typed + e.key.toLowerCase()).slice(-4);
+      if (typed === "pink") burst();
+    });
+    window.loveBurst = burst;
+  }
+  function burst() {
+    for (let i = 0; i < 36; i++) {
+      const h = document.createElement("div");
+      h.className = "heart-float";
+      const size = 14 + Math.random() * 30;
+      h.style.cssText = `left:${Math.random() * 100}vw;width:${size}px;height:${size}px;animation-duration:${2.4 + Math.random() * 2.4}s;animation-delay:${Math.random() * 0.8}s;--dx:${(Math.random() - 0.5) * 160}px;--rot:${(Math.random() - 0.5) * 120}deg`;
+      h.innerHTML = icon.heart;
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 6000);
+    }
+  }
+
+  /* ---------- start ---------- */
+  document.addEventListener("DOMContentLoaded", () => {
+    const page = document.body.dataset.page;
+    if (page === "home") initHome();
+    else buildSection(document.getElementById("app"), page, false);
+    initEgg();
+  });
+})();

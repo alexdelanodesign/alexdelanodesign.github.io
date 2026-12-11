@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alex Delano</title>
+  <meta name="description" content="Alex Delano is a visual and brand designer and documentary producer.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <div class="home">
+    <div class="topline"></div>
+
+    <!-- white side strips with labels; hover to peek, click to go -->
+    <a class="home-gutter home-gutter--left" href="design.html" data-side="design" aria-label="Design work">
+      <span class="vlabel vlabel--left">Design</span>
+    </a>
+    <a class="home-gutter home-gutter--right" href="film.html" data-side="film" aria-label="Art and film work">
+      <span class="vlabel">Art + Film</span>
+    </a>
+
+    <section class="home-blue">
+      <div class="topline"></div>
+      <a class="email" href="mailto:alex@alexdelano.co">alex@alexdelano.co</a>
+
+      <div class="hello">
+        <h1>Hi, I’m Alex.</h1>
+        <p class="lede">
+          <span>I’m a visual and brand designer who builds systems for fintech and consumer brands.</span>
+          <span>I also produce award-winning documentaries and make art.</span>
+        </p>
+        <a class="about-link" href="#about">About Alex <span class="chev">&gt;</span></a>
+      </div>
+
+      <a class="pulltab pulltab--left" href="design.html" data-side="design" aria-hidden="true" tabindex="-1">
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg>
+      </a>
+      <a class="pulltab pulltab--right" href="film.html" data-side="film" aria-hidden="true" tabindex="-1">
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4M11 5l-7 7 7 7"/></svg>
+      </a>
+
+      <nav class="mobile-nav" aria-label="Sections">
+        <a href="design.html" data-side="design">&larr; Design</a>
+        <a href="film.html" data-side="film">Art + Film &rarr;</a>
+      </nav>
+    </section>
+
+    <!-- sliding previews of each section -->
+    <div class="reveal reveal--left" data-side="design"><div class="reveal-inner"></div></div>
+    <div class="reveal reveal--right" data-side="film"><div class="reveal-inner"></div></div>
+  </div>
+
+  <script src="js/content.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
