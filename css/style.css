@@ -138,12 +138,17 @@ p, h1, h2 { margin: 0; }
   overflow: hidden; display: flex; align-items: center;
 }
 .marquee-track {
-  display: flex; gap: 40px; padding-right: 40px; flex-shrink: 0;
-  animation: marquee 32s linear infinite;
+  display: flex; align-items: center; gap: 72px; padding-right: 72px; flex-shrink: 0;
+  animation: marquee 40s linear infinite;
 }
-.marquee-track span {
-  font-weight: 800; font-stretch: 125%; font-size: 40px; color: var(--paper);
-  text-transform: uppercase; white-space: nowrap; letter-spacing: 0.01em;
+/* each logo is a one-color shape filled with --ink (dark ink on yellow: about 9.5:1 contrast) */
+.marquee-track .logo {
+  display: block; flex-shrink: 0;
+  height: var(--h); width: calc(var(--h) * var(--r));
+  background: var(--ink);
+  -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-size: contain; mask-size: contain;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
 }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-100%); } }
@@ -262,7 +267,8 @@ p, h1, h2 { margin: 0; }
 
   .cat { padding-top: 80px; }
   .marquee { height: 60px; }
-  .marquee-track span { font-size: 26px; }
+  .marquee-track { gap: 44px; padding-right: 44px; }
+  .marquee-track .logo { height: calc(var(--h) * 0.68); width: calc(var(--h) * 0.68 * var(--r)); }
   .home-link { top: 30px; }
   .side { display: none; }
   .toolbar { flex-direction: column; margin-top: 40px; }

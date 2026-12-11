@@ -18,8 +18,19 @@
 window.SITE = {
   email: "alex@alexdelano.co",
 
-  // Logos for the scrolling banner. Text for now; swap for logo files later.
-  logos: ["ASICS", "GORE-TEX", "CBS", "HGTV", "Goslings", "Parlor Skis", "FIS", "Annie Selke"],
+  // Logos for the scrolling banner. Files live in images/logos/ (one color, no background).
+  // ratio = width / height, used to size each logo so they look balanced.
+  logos: [
+    { name: "ASICS", file: "images/logos/asics.svg", ratio: 3.003 },
+    { name: "GORE-TEX", file: "images/logos/goretex.svg", ratio: 5.912 },
+    { name: "CBS", file: "images/logos/cbs.svg", ratio: 3.472 },
+    { name: "HGTV", file: "images/logos/hgtv.svg", ratio: 1.981 },
+    { name: "Goslings Rum", file: "images/logos/goslings.svg", ratio: 3.726 },
+    { name: "Parlor Skis", file: "images/logos/parlor.svg", ratio: 3.905 },
+    { name: "FIS Global", file: "images/logos/fis.svg", ratio: 2.394 },
+    { name: "The Annie Selke Companies", file: "images/logos/selke.svg", ratio: 5.926 },
+    { name: "ASTEK", file: "images/logos/astek.svg", ratio: 4.157 }
+  ],
 
   sections: {
     design: {

@@ -18,7 +18,11 @@
   function sectionMarkup(key, preview) {
     const sec = SITE.sections[key];
     const other = key === "design" ? "film" : "design";
-    const logos = SITE.logos.map((l) => `<span>${esc(l)}</span>`).join("");
+    // optical sizing: wide logos get a little shorter so every logo feels the same size
+    const logos = SITE.logos.map((l) => {
+      const h = Math.min(52, Math.round(74 * Math.pow(l.ratio, -0.45)));
+      return `<span class="logo" role="img" aria-label="${esc(l.name)}" style="--h:${h}px;--r:${l.ratio};-webkit-mask-image:url('${esc(l.file)}');mask-image:url('${esc(l.file)}')"></span>`;
+    }).join("");
     const leftIsCurrent = key === "design";
 
     return `
