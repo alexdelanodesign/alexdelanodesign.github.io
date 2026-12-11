@@ -77,7 +77,9 @@
   }
 
   function cardMarkup(p) {
-    const img = p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : "";
+    const img = p.image
+      ? `<img src="${esc(p.image)}" alt="" loading="lazy" decoding="async">`
+      : p.video ? `<span class="card-video" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Video coming soon</span>` : "";
     return `
       <a class="card" href="#${esc(p.id)}" aria-label="${esc(p.title)}, ${esc(p.client)}">
         <div class="card-img">${img}</div>

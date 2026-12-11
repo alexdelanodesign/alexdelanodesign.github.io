@@ -12,7 +12,9 @@
      tags      which filter tabs it shows under (must match a tab id)
      featured  true = shown first when sorted by "Featured"
      order     position among featured projects (1 = first)
-     image     path to thumbnail, e.g. "images/asics.jpg" (blank = grey box)
+     image     cover image shown on the card (blank = grey box)
+     images    every image for the project page, in order
+     video     true = video project, shows a play badge until the video is added
    ============================================================= */
 
 window.SITE = {
@@ -39,8 +41,10 @@ window.SITE = {
       tabs: [
         { id: "all", label: "All" },
         { id: "branding", label: "Branding" },
+        { id: "uiux", label: "UI/UX" },
         { id: "illustration", label: "Illustration" },
-        { id: "uiux", label: "UI/UX" }
+        { id: "print", label: "Print" },
+        { id: "personal", label: "Personal" }
       ]
     },
     film: {
@@ -49,28 +53,69 @@ window.SITE = {
       tabs: [
         { id: "all", label: "All" },
         { id: "documentary", label: "Documentary" },
-        { id: "commercial", label: "Commercial" },
+        { id: "digital-art", label: "Digital Art" },
         { id: "art", label: "Art" }
       ]
     }
   },
 
-  // PLACEHOLDER PROJECTS: titles from the current site, years and tags are guesses.
+  // Real projects from the old site. year is null until filled in (null sorts last).
+  // video: true = a video project still waiting for its video file or link.
   projects: [
-    { id: "design-days",  section: "design", title: "Design Days",   client: "FIS Global",               year: 2023, tags: ["branding"],            featured: true,  order: 1, image: "" },
-    { id: "meko",         section: "design", title: "MEKO",          client: "Pandion Creative",         year: 2025, tags: ["branding", "uiux"],    featured: true,  order: 2, image: "" },
-    { id: "asics",        section: "design", title: "ASICS",         client: "Brand campaign",           year: 2021, tags: ["branding"],            featured: true,  order: 3, image: "" },
-    { id: "gore-tex",     section: "design", title: "GORE-TEX",      client: "Brand campaign",           year: 2020, tags: ["branding"],            featured: true,  order: 4, image: "" },
-    { id: "goslings",     section: "design", title: "Goslings Rum",  client: "Packaging + brand",        year: 2019, tags: ["branding"],            featured: false, image: "" },
-    { id: "parlor",       section: "design", title: "Parlor Skis",   client: "Brand identity",           year: 2018, tags: ["branding", "illustration"], featured: false, image: "" },
-    { id: "annie-selke",  section: "design", title: "Annie Selke",   client: "The Annie Selke Companies", year: 2019, tags: ["uiux"],               featured: false, image: "" },
-    { id: "31-days",      section: "design", title: "31 Days of Design", client: "Personal project",     year: 2022, tags: ["illustration"],        featured: false, image: "" },
-    { id: "this-site",    section: "design", title: "alexdelano.co", client: "Product design case study", year: 2026, tags: ["uiux"],               featured: true,  order: 5, image: "" },
+    // ---------- DESIGN ----------
+    { id: "design-days", section: "design", title: "Design Days", client: "FIS Global", year: null, tags: ["branding"], featured: true, order: 1, image: "images/projects/design-days/cover.webp",
+      images: ["images/projects/design-days/01.webp", "images/projects/design-days/02.webp", "images/projects/design-days/03.webp", "images/projects/design-days/04.webp", "images/projects/design-days/05.webp", "images/projects/design-days/06.webp", "images/projects/design-days/07.webp"] },
+    { id: "spot-illustrations", section: "design", title: "Spot Illustrations", client: "FIS Global", year: null, tags: ["uiux"], featured: true, order: 2, image: "images/projects/spot-illustrations/cover.webp",
+      images: ["images/projects/spot-illustrations/01.webp", "images/projects/spot-illustrations/02.webp", "images/projects/spot-illustrations/03.webp", "images/projects/spot-illustrations/04.webp", "images/projects/spot-illustrations/05.webp", "images/projects/spot-illustrations/06.webp"] },
+    { id: "goslings-com", section: "design", title: "Goslings.com", client: "Goslings Rum", year: null, tags: ["uiux"], featured: true, order: 3, image: "", video: true,
+      images: [] },
+    { id: "meko-cover-art", section: "design", title: "MEKO Cover Art", client: "Pandion Creative", year: null, tags: ["branding"], featured: false, image: "images/projects/meko-cover-art/cover.webp",
+      images: ["images/projects/meko-cover-art/01.webp", "images/projects/meko-cover-art/02.webp"] },
+    { id: "meko-brand-kit", section: "design", title: "MEKO Brand Kit", client: "Pandion Creative", year: null, tags: ["branding"], featured: false, image: "images/projects/meko-brand-kit/cover.webp",
+      images: ["images/projects/meko-brand-kit/01.webp", "images/projects/meko-brand-kit/02.webp", "images/projects/meko-brand-kit/03.webp", "images/projects/meko-brand-kit/04.webp", "images/projects/meko-brand-kit/05.webp", "images/projects/meko-brand-kit/06.webp", "images/projects/meko-brand-kit/07.webp", "images/projects/meko-brand-kit/08.webp", "images/projects/meko-brand-kit/09.webp"] },
+    { id: "pandion-branding", section: "design", title: "Pandion Branding", client: "Pandion Creative", year: null, tags: ["branding"], featured: false, image: "images/projects/pandion-branding/cover.webp",
+      images: ["images/projects/pandion-branding/01.webp", "images/projects/pandion-branding/02.webp", "images/projects/pandion-branding/03.webp", "images/projects/pandion-branding/04.webp", "images/projects/pandion-branding/05.webp", "images/projects/pandion-branding/06.webp", "images/projects/pandion-branding/07.webp", "images/projects/pandion-branding/08.webp", "images/projects/pandion-branding/09.webp"] },
+    { id: "pandion-website", section: "design", title: "Pandion Website", client: "Pandion Creative", year: null, tags: ["uiux"], featured: false, image: "", video: true,
+      images: [] },
+    { id: "asics-limited-run-tote-bag", section: "design", title: "Asics Limited Run Tote Bag", client: "ASICS", year: null, tags: ["illustration"], featured: true, order: 4, image: "images/projects/asics-limited-run-tote-bag/cover.webp",
+      images: ["images/projects/asics-limited-run-tote-bag/01.webp", "images/projects/asics-limited-run-tote-bag/02.webp", "images/projects/asics-limited-run-tote-bag/03.webp"] },
+    { id: "hgtv-the-renovator", section: "design", title: "HGTV \"The Renovator\"", client: "ASTEK", year: null, tags: ["print"], featured: false, image: "", video: true,
+      images: [] },
+    { id: "nyny-hotel-casino-las-vegas", section: "design", title: "NYNY Hotel & Casino Las Vegas", client: "ASTEK", year: null, tags: ["print"], featured: false, image: "images/projects/nyny-hotel-casino-las-vegas/cover.webp",
+      images: ["images/projects/nyny-hotel-casino-las-vegas/01.webp", "images/projects/nyny-hotel-casino-las-vegas/02.webp", "images/projects/nyny-hotel-casino-las-vegas/03.webp", "images/projects/nyny-hotel-casino-las-vegas/04.webp", "images/projects/nyny-hotel-casino-las-vegas/05.webp", "images/projects/nyny-hotel-casino-las-vegas/06.webp"] },
+    { id: "katsuya-miami", section: "design", title: "Katsuya Miami", client: "ASTEK", year: null, tags: ["print"], featured: false, image: "images/projects/katsuya-miami/cover.webp",
+      images: ["images/projects/katsuya-miami/01.webp", "images/projects/katsuya-miami/02.webp"] },
+    { id: "cbs-buddy-games-map", section: "design", title: "CBS \"Buddy Games\" Map", client: "CBS", year: null, tags: ["illustration"], featured: false, image: "images/projects/cbs-buddy-games-map/cover.webp",
+      images: ["images/projects/cbs-buddy-games-map/01.webp", "images/projects/cbs-buddy-games-map/02.webp", "images/projects/cbs-buddy-games-map/03.webp"] },
+    { id: "gore-tex-ads", section: "design", title: "GORE-TEX Ads", client: "GORE-TEX", year: null, tags: ["print"], featured: false, image: "images/projects/gore-tex-ads/cover.webp",
+      images: ["images/projects/gore-tex-ads/01.webp", "images/projects/gore-tex-ads/02.webp", "images/projects/gore-tex-ads/03.webp", "images/projects/gore-tex-ads/04.webp"] },
+    { id: "gore-tex-poster", section: "design", title: "GORE-TEX Poster", client: "GORE-TEX", year: null, tags: ["print"], featured: false, image: "images/projects/gore-tex-poster/cover.webp",
+      images: ["images/projects/gore-tex-poster/01.webp"] },
+    { id: "gore-tex-patch", section: "design", title: "GORE-TEX Patch", client: "GORE-TEX", year: null, tags: ["print"], featured: false, image: "images/projects/gore-tex-patch/cover.webp",
+      images: ["images/projects/gore-tex-patch/01.webp", "images/projects/gore-tex-patch/02.webp"] },
+    { id: "robe-tag", section: "design", title: "Robe Tag", client: "The Annie Selke Companies", year: null, tags: ["illustration"], featured: false, image: "images/projects/robe-tag/cover.webp",
+      images: ["images/projects/robe-tag/01.webp", "images/projects/robe-tag/02.webp"] },
+    { id: "custom-friends-skis", section: "design", title: "Custom \"Friends\" Skis", client: "Parlor Skis", year: null, tags: ["illustration"], featured: false, image: "images/projects/custom-friends-skis/cover.webp",
+      images: ["images/projects/custom-friends-skis/01.webp", "images/projects/custom-friends-skis/02.webp", "images/projects/custom-friends-skis/03.webp", "images/projects/custom-friends-skis/04.webp"] },
+    { id: "custom-plane-skis", section: "design", title: "Custom \"Plane\" Skis", client: "Parlor Skis", year: null, tags: ["print"], featured: false, image: "images/projects/custom-plane-skis/cover.webp",
+      images: ["images/projects/custom-plane-skis/01.webp", "images/projects/custom-plane-skis/02.webp", "images/projects/custom-plane-skis/03.webp"] },
+    { id: "custom-map-skis", section: "design", title: "Custom \"Map\" Skis", client: "Parlor Skis", year: null, tags: ["print"], featured: false, image: "images/projects/custom-map-skis/cover.webp",
+      images: ["images/projects/custom-map-skis/01.webp", "images/projects/custom-map-skis/02.webp", "images/projects/custom-map-skis/03.webp", "images/projects/custom-map-skis/04.webp"] },
+    { id: "custom-glades-skis", section: "design", title: "Custom \"Glades\" Skis", client: "Parlor Skis", year: null, tags: ["print"], featured: false, image: "images/projects/custom-glades-skis/cover.webp",
+      images: ["images/projects/custom-glades-skis/01.webp", "images/projects/custom-glades-skis/02.webp", "images/projects/custom-glades-skis/03.webp"] },
+    { id: "wuthering-hormones", section: "design", title: "Wuthering Hormones", client: "Personal project", year: null, tags: ["personal"], featured: false, image: "images/projects/wuthering-hormones/cover.webp",
+      images: ["images/projects/wuthering-hormones/01.webp", "images/projects/wuthering-hormones/02.webp", "images/projects/wuthering-hormones/03.webp", "images/projects/wuthering-hormones/04.webp", "images/projects/wuthering-hormones/05.webp", "images/projects/wuthering-hormones/06.webp", "images/projects/wuthering-hormones/07.webp", "images/projects/wuthering-hormones/08.webp", "images/projects/wuthering-hormones/09.webp", "images/projects/wuthering-hormones/10.webp", "images/projects/wuthering-hormones/11.webp", "images/projects/wuthering-hormones/12.webp", "images/projects/wuthering-hormones/13.webp", "images/projects/wuthering-hormones/14.webp", "images/projects/wuthering-hormones/15.webp", "images/projects/wuthering-hormones/16.webp", "images/projects/wuthering-hormones/17.webp", "images/projects/wuthering-hormones/18.webp", "images/projects/wuthering-hormones/19.webp", "images/projects/wuthering-hormones/20.webp"] },
 
-    { id: "pandion",      section: "film",   title: "Pandion Creative", client: "Production",            year: 2025, tags: ["documentary"],         featured: true,  order: 1, image: "" },
-    { id: "wuthering",    section: "film",   title: "Wuthering Hormones", client: "Film",                year: 2024, tags: ["documentary"],         featured: true,  order: 2, image: "" },
-    { id: "cbs",          section: "film",   title: "CBS",           client: "Broadcast",                year: 2020, tags: ["commercial"],          featured: false, image: "" },
-    { id: "astek-hgtv",   section: "film",   title: "ASTEK x HGTV",  client: "Branded content",          year: 2021, tags: ["commercial"],          featured: false, image: "" },
-    { id: "fine-art",     section: "film",   title: "Fine Art",      client: "Painting",                 year: 2024, tags: ["art"],                 featured: true,  order: 3, image: "" }
+    // ---------- ART + FILM ----------
+    { id: "meko-trailer", section: "film", title: "MEKO Trailer", client: "Pandion Creative", year: null, tags: ["documentary"], featured: false, image: "", video: true,
+      images: [] },
+    { id: "crete-travel-poster", section: "film", title: "Crete Travel Poster", client: "Personal work", year: null, tags: ["digital-art"], featured: false, image: "images/projects/crete-travel-poster/cover.webp",
+      images: ["images/projects/crete-travel-poster/01.webp"] },
+    { id: "illustration", section: "film", title: "Illustration", client: "Personal work", year: null, tags: ["digital-art"], featured: false, image: "images/projects/illustration/cover.webp",
+      images: ["images/projects/illustration/01.webp", "images/projects/illustration/02.webp", "images/projects/illustration/03.webp", "images/projects/illustration/04.webp", "images/projects/illustration/05.webp", "images/projects/illustration/06.webp", "images/projects/illustration/07.webp", "images/projects/illustration/08.webp", "images/projects/illustration/09.webp", "images/projects/illustration/10.webp", "images/projects/illustration/11.webp", "images/projects/illustration/12.webp"] },
+    { id: "paintings", section: "film", title: "Paintings", client: "Fine art", year: null, tags: ["art"], featured: false, image: "images/projects/paintings/cover.webp",
+      images: ["images/projects/paintings/01.webp", "images/projects/paintings/02.webp", "images/projects/paintings/03.webp", "images/projects/paintings/04.webp", "images/projects/paintings/05.webp", "images/projects/paintings/06.webp", "images/projects/paintings/07.webp", "images/projects/paintings/08.webp", "images/projects/paintings/09.webp", "images/projects/paintings/10.webp", "images/projects/paintings/11.webp"] },
+    { id: "drawings", section: "film", title: "Drawings", client: "Fine art", year: null, tags: ["art"], featured: false, image: "images/projects/drawings/cover.webp",
+      images: ["images/projects/drawings/01.webp", "images/projects/drawings/02.webp", "images/projects/drawings/03.webp", "images/projects/drawings/04.webp", "images/projects/drawings/05.webp"] }
   ]
 };
