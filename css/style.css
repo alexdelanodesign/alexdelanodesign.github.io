@@ -200,6 +200,9 @@ p, h1, h2 { margin: 0; }
 .card:hover .card-img img { transform: scale(1.03); }
 .card-img { display: grid; place-items: center; }
 .card-video { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-muted); }
+.card-img { position: relative; }
+.card-play { position: absolute; left: 16px; bottom: 16px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--pink-strong); display: grid; place-items: center; }
+.card-play svg { width: 22px; height: 22px; margin-left: 2px; }
 .card-video svg { width: 44px; height: 44px; color: var(--pink-strong); }
 .card-cap { display: flex; justify-content: space-between; align-items: flex-start; padding-top: 20px; gap: 16px; }
 .card-title { font-size: clamp(20px, 2.08vw, 30px); line-height: 1.2; }

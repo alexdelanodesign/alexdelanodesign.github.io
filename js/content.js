@@ -14,7 +14,7 @@
      order     position among featured projects (1 = first)
      image     cover image shown on the card (blank = grey box)
      images    every image for the project page, in order
-     video     true = video project, shows a play badge until the video is added
+     video     path to the project video, or true if the video is still to come
    ============================================================= */
 
 window.SITE = {
@@ -60,7 +60,7 @@ window.SITE = {
   },
 
   // Real projects from the old site. year is null until filled in (null sorts last).
-  // video: true = a video project still waiting for its video file or link.
+  // video: "videos/x.mp4" = has a video; video: true = video still to come.
   projects: [
     // ---------- DESIGN ----------
     { id: "design-days", section: "design", title: "Design Days", client: "FIS Global", year: null, tags: ["branding"], featured: true, order: 1, image: "images/projects/design-days/cover.webp",
@@ -75,11 +75,11 @@ window.SITE = {
       images: ["images/projects/meko-brand-kit/01.webp", "images/projects/meko-brand-kit/02.webp", "images/projects/meko-brand-kit/03.webp", "images/projects/meko-brand-kit/04.webp", "images/projects/meko-brand-kit/05.webp", "images/projects/meko-brand-kit/06.webp", "images/projects/meko-brand-kit/07.webp", "images/projects/meko-brand-kit/08.webp", "images/projects/meko-brand-kit/09.webp"] },
     { id: "pandion-branding", section: "design", title: "Pandion Branding", client: "Pandion Creative", year: null, tags: ["branding"], featured: false, image: "images/projects/pandion-branding/cover.webp",
       images: ["images/projects/pandion-branding/01.webp", "images/projects/pandion-branding/02.webp", "images/projects/pandion-branding/03.webp", "images/projects/pandion-branding/04.webp", "images/projects/pandion-branding/05.webp", "images/projects/pandion-branding/06.webp", "images/projects/pandion-branding/07.webp", "images/projects/pandion-branding/08.webp", "images/projects/pandion-branding/09.webp"] },
-    { id: "pandion-website", section: "design", title: "Pandion Website", client: "Pandion Creative", year: null, tags: ["uiux"], featured: false, image: "", video: true,
+    { id: "pandion-website", section: "design", title: "Pandion Website", client: "Pandion Creative", year: null, tags: ["uiux"], featured: false, image: "images/projects/pandion-website/cover.webp", video: "videos/pandion-website.mp4",
       images: [] },
     { id: "asics-limited-run-tote-bag", section: "design", title: "Asics Limited Run Tote Bag", client: "ASICS", year: null, tags: ["illustration"], featured: true, order: 4, image: "images/projects/asics-limited-run-tote-bag/cover.webp",
       images: ["images/projects/asics-limited-run-tote-bag/01.webp", "images/projects/asics-limited-run-tote-bag/02.webp", "images/projects/asics-limited-run-tote-bag/03.webp"] },
-    { id: "hgtv-the-renovator", section: "design", title: "HGTV \"The Renovator\"", client: "ASTEK", year: null, tags: ["print"], featured: false, image: "", video: true,
+    { id: "hgtv-the-renovator", section: "design", title: "HGTV \"The Renovator\"", client: "ASTEK", year: null, tags: ["print"], featured: false, image: "images/projects/hgtv-the-renovator/cover.webp", video: "videos/hgtv-the-renovator.mp4",
       images: [] },
     { id: "nyny-hotel-casino-las-vegas", section: "design", title: "NYNY Hotel & Casino Las Vegas", client: "ASTEK", year: null, tags: ["print"], featured: false, image: "images/projects/nyny-hotel-casino-las-vegas/cover.webp",
       images: ["images/projects/nyny-hotel-casino-las-vegas/01.webp", "images/projects/nyny-hotel-casino-las-vegas/02.webp", "images/projects/nyny-hotel-casino-las-vegas/03.webp", "images/projects/nyny-hotel-casino-las-vegas/04.webp", "images/projects/nyny-hotel-casino-las-vegas/05.webp", "images/projects/nyny-hotel-casino-las-vegas/06.webp"] },
