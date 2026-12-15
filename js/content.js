@@ -91,7 +91,7 @@ window.SITE = {
       images: ["images/projects/nyny-hotel-casino-las-vegas/01.webp", "images/projects/nyny-hotel-casino-las-vegas/02.webp", "images/projects/nyny-hotel-casino-las-vegas/03.webp", "images/projects/nyny-hotel-casino-las-vegas/04.webp", "images/projects/nyny-hotel-casino-las-vegas/05.webp", "images/projects/nyny-hotel-casino-las-vegas/06.webp"] },
     { id: "katsuya-miami", section: "design", title: "Katsuya Miami", client: "ASTEK", year: null, tags: ["print"], featured: false, image: "images/projects/katsuya-miami/cover.webp?v=c37e2c9e", ratio: 1.333,
       images: ["images/projects/katsuya-miami/01.webp", "images/projects/katsuya-miami/02.webp"] },
-    { id: "cbs-buddy-games-map", section: "design", title: "CBS \"Buddy Games\" Map", client: "CBS", year: null, tags: ["illustration"], featured: false, image: "images/projects/cbs-buddy-games-map/cover.webp?v=7ccc69f5", ratio: 1.770,
+    { id: "cbs-buddy-games-map", section: "design", title: "CBS \"Buddy Games\" Map", client: "CBS", year: null, tags: ["illustration"], featured: false, image: "images/projects/cbs-buddy-games-map/cover.webp?v=8f227cd2", ratio: 1.481,
       images: ["images/projects/cbs-buddy-games-map/01.webp", "images/projects/cbs-buddy-games-map/02.webp", "images/projects/cbs-buddy-games-map/03.webp"] },
     { id: "gore-tex-ads", section: "design", title: "GORE-TEX Ads", client: "GORE-TEX", year: null, tags: ["print"], featured: false, image: "images/projects/gore-tex-ads/cover.webp?v=40349c02", ratio: 1.000,
       images: ["images/projects/gore-tex-ads/01.webp", "images/projects/gore-tex-ads/02.webp", "images/projects/gore-tex-ads/03.webp", "images/projects/gore-tex-ads/04.webp"] },
