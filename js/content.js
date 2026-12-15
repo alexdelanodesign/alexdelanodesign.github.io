@@ -15,6 +15,7 @@
      image     cover image shown on the card (blank = grey box)
      images    every image for the project page, in order
      video     path to the project video, or true if the video is still to come
+     credit    collaborator credit to show on the project page
    ============================================================= */
 
 window.SITE = {
@@ -65,8 +66,8 @@ window.SITE = {
     // ---------- DESIGN ----------
     { id: "design-days", section: "design", title: "Design Days", client: "FIS Global", year: null, tags: ["branding"], featured: true, order: 1, image: "images/projects/design-days/cover.webp",
       images: ["images/projects/design-days/01.webp", "images/projects/design-days/02.webp", "images/projects/design-days/03.webp", "images/projects/design-days/04.webp", "images/projects/design-days/05.webp", "images/projects/design-days/06.webp", "images/projects/design-days/07.webp"] },
-    { id: "spot-illustrations", section: "design", title: "Spot Illustrations", client: "FIS Global", year: null, tags: ["uiux"], featured: true, order: 2, image: "images/projects/spot-illustrations/cover.webp",
-      images: ["images/projects/spot-illustrations/01.webp", "images/projects/spot-illustrations/02.webp", "images/projects/spot-illustrations/03.webp", "images/projects/spot-illustrations/04.webp", "images/projects/spot-illustrations/05.webp", "images/projects/spot-illustrations/06.webp", "images/projects/spot-illustrations/07.webp", "images/projects/spot-illustrations/08.webp"] },
+    { id: "spot-illustrations", section: "design", title: "Spot Illustrations", client: "FIS Global", credit: "Screen designs by Abbey Fitzgerald", year: null, tags: ["uiux"], featured: true, order: 2, image: "images/projects/spot-illustrations/cover.webp",
+      images: ["images/projects/spot-illustrations/01.webp", "images/projects/spot-illustrations/02.webp", "images/projects/spot-illustrations/03.webp", "images/projects/spot-illustrations/04.webp", "images/projects/spot-illustrations/05.webp", "images/projects/spot-illustrations/06.webp", "images/projects/spot-illustrations/07.webp", "images/projects/spot-illustrations/08.webp", "images/projects/spot-illustrations/09.webp", "images/projects/spot-illustrations/10.webp"] },
     { id: "goslings-com", section: "design", title: "Goslings.com", client: "Goslings Rum", year: null, tags: ["uiux"], featured: true, order: 3, image: "", video: true,
       images: [] },
     { id: "meko-cover-art", section: "design", title: "MEKO Cover Art", client: "Pandion Creative", year: null, tags: ["branding"], featured: false, image: "images/projects/meko-cover-art/cover.webp",
