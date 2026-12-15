@@ -32,7 +32,7 @@ window.SITE = {
     { name: "HGTV", file: "images/logos/hgtv.svg", ratio: 1.981 },
     { name: "Goslings Rum", file: "images/logos/goslings.svg", ratio: 3.726 },
     { name: "Parlor Skis", file: "images/logos/parlor.svg", ratio: 3.905 },
-    { name: "FIS Global", file: "images/logos/fis.svg", ratio: 2.394 },
+    { name: "FIS Global", file: "images/logos/fis.svg?v=202612142001", ratio: 2.394 },
     { name: "The Annie Selke Companies", file: "images/logos/selke.svg", ratio: 5.926 },
     { name: "ASTEK", file: "images/logos/astek.svg", ratio: 4.157 }
   ],
