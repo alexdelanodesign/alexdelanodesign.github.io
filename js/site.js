@@ -81,8 +81,11 @@
   function cardMarkup(p) {
     const r = p.ratio || 0.8, fr = frameRatio(p), fit = r !== fr ? " card-img--contain" : "";
     const play = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+    const lock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
     const img = p.image
-      ? `<img src="${esc(p.image)}" alt="" loading="lazy" decoding="async">${p.video ? `<span class="card-play" aria-hidden="true">${play}</span>` : ""}`
+      ? `<img src="${esc(p.image)}" alt="" loading="lazy" decoding="async">`
+        + (p.video ? `<span class="card-play" aria-hidden="true">${play}</span>` : "")
+        + (p.locked ? `<span class="card-lock" aria-hidden="true">${lock}Password protected</span>` : "")
       : p.video ? `<span class="card-video" aria-hidden="true">${play}Video coming soon</span>`
       : p.locked ? `<span class="card-video card-locked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Password protected</span>` : "";
     return `

@@ -206,6 +206,11 @@ p, h1, h2 { margin: 0; }
 .card-play { position: absolute; left: 12px; bottom: 12px; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--pink-strong); display: grid; place-items: center; }
 .card-play svg { width: 16px; height: 16px; margin-left: 2px; }
 .card-locked { color: var(--ink); }
+.card-lock {   /* lock badge over a blurred preview */
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  color: #fff; font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+}
+.card-lock svg { width: 30px; height: 30px; padding: 10px; box-sizing: content-box; border-radius: 50%; background: rgba(255,255,255,.18); }
 .card-video svg { width: 32px; height: 32px; color: var(--pink-strong); }
 .card-cap { display: flex; justify-content: space-between; align-items: flex-start; padding-top: 16px; gap: 12px; }
 .card-title { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.25; }
