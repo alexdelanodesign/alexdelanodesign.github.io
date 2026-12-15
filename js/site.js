@@ -59,13 +59,11 @@
           <div class="grid"></div>
         </main>
 
-        <a class="side side--left${leftIsCurrent ? " is-current" : ""}" href="${PAGES.design}" data-go="design" ${leftIsCurrent ? 'aria-current="page"' : ""}>
+        <a class="side side--left${leftIsCurrent ? " is-current" : " has-pull"}" href="${PAGES.design}" data-go="design" ${leftIsCurrent ? 'aria-current="page"' : ""}>
           <span class="vlabel vlabel--left">Design</span>
-          ${leftIsCurrent ? "" : `<span class="side-arrow">${icon.arrowRight}</span>`}
         </a>
-        <a class="side side--right${!leftIsCurrent ? " is-current" : ""}" href="${PAGES.film}" data-go="film" ${!leftIsCurrent ? 'aria-current="page"' : ""}>
+        <a class="side side--right${!leftIsCurrent ? " is-current" : " has-pull"}" href="${PAGES.film}" data-go="film" ${!leftIsCurrent ? 'aria-current="page"' : ""}>
           <span class="vlabel">Art + Film</span>
-          ${!leftIsCurrent ? "" : `<span class="side-arrow">${icon.arrowLeft}</span>`}
         </a>
 
         ${preview ? "" : `
@@ -151,7 +149,7 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
 
     // slide between Design and Art + Film
-    root.querySelectorAll("[data-go]").forEach((a) =>
+    root.querySelectorAll(".mobile-nav [data-go]").forEach((a) =>
       a.addEventListener("click", (e) => {
         const dest = a.dataset.go;
         if (dest === key) { e.preventDefault(); return; }
@@ -163,12 +161,65 @@
       })
     );
 
+    initPull(root, key);
+
     try {
       const from = sessionStorage.getItem("enterFrom");
       if (from) { root.classList.add(from === "right" ? "page-enter-right" : "page-enter-left"); sessionStorage.removeItem("enterFrom"); }
     } catch (_) {}
 
     return root;
+  }
+
+  /* ---------- section pages: pull tab that previews the other section ---------- */
+  function initPull(root, key) {
+    const other = key === "design" ? "film" : "design";
+    const edge = other === "film" ? "right" : "left";        // which window edge the other section lives on
+    const panel = document.createElement("div");
+    panel.className = `peek peek--${edge}`;
+    panel.setAttribute("aria-hidden", "true");
+    panel.innerHTML = '<div class="peek-inner"></div>';
+    buildSection(panel.firstChild, other, true);
+
+    const tab = document.createElement("a");
+    tab.className = `pulltab pulltab--${edge} pull pull--${edge}`;
+    tab.href = PAGES[other];
+    tab.setAttribute("aria-label", other === "film" ? "Open Art + Film" : "Open Design");
+    tab.innerHTML = edge === "right" ? icon.arrowLeft : icon.arrowRight;
+    document.body.append(panel, tab);
+
+    const label = root.querySelector(`.side--${edge}`);
+    const parts = [label, tab, panel];
+    const canHover = window.matchMedia("(hover: hover)").matches;
+    let going = false;
+
+    function setOpen(amount) {
+      const px = Math.round(window.innerWidth * amount);
+      panel.style.width = px + "px";
+      tab.style[edge] = px + "px";
+      document.body.classList.toggle("is-peeking", amount > 0);
+    }
+    const peek = () => { if (!going) setOpen(0.42); };
+    const close = () => { if (!going) setOpen(0); };
+    function go(e) {
+      e.preventDefault();
+      if (going) return;
+      going = true;
+      setOpen(1);
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setTimeout(() => (location.href = PAGES[other]), reduce ? 0 : 760);
+    }
+    parts.forEach((el) => {
+      if (canHover) {
+        el.addEventListener("mouseenter", peek);
+        el.addEventListener("mouseleave", (e) => { if (!parts.some((p) => p.contains(e.relatedTarget))) close(); });
+      }
+      el.addEventListener("click", go);
+    });
+    tab.addEventListener("focus", peek);
+    tab.addEventListener("blur", close);
+    window.addEventListener("pageshow", () => { going = false; setOpen(0); });
+    window.addEventListener("resize", () => { if (!going) setOpen(0); });
   }
 
   /* ---------- home page slide ---------- */
