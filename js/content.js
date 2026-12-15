@@ -72,6 +72,11 @@ window.SITE = {
     { id: "design-days", section: "design", title: "Design Days", client: "FIS Global", year: null, tags: ["branding"], featured: true, order: 1, image: "images/projects/design-days/cover.webp?v=f6ce326a", ratio: 1.778,
       images: ["images/projects/design-days/01.webp", "images/projects/design-days/02.webp", "images/projects/design-days/03.webp", "images/projects/design-days/04.webp", "images/projects/design-days/05.webp", "images/projects/design-days/06.webp", "images/projects/design-days/07.webp"] },
     { id: "spot-illustrations", section: "design", title: "Spot + Hero Illustrations", client: "FIS Global", credit: "Screen designs by Abbey Fitzgerald", year: null, tags: ["uiux"], featured: true, order: 2, image: "images/projects/spot-illustrations/cover.webp?v=dd75e100", ratio: 1.042,
+      summary: [
+        "A library of hero and spot illustrations for FIS, drawn to sit alongside the FIS icon set and bring warmth to digital banking screens.",
+        "Heroes anchor key moments, like announcements and new features. Spots do the quieter work in cards, menus and empty states. The set has since been used across product screens and internal presentations."
+      ],
+      rows: [[1], [2], [3], [6, 7, 8], [4], [9, 10]],
       images: ["images/projects/spot-illustrations/01.webp", "images/projects/spot-illustrations/02.webp", "images/projects/spot-illustrations/03.webp", "images/projects/spot-illustrations/04.webp", "images/projects/spot-illustrations/05.webp", "images/projects/spot-illustrations/06.webp", "images/projects/spot-illustrations/07.webp", "images/projects/spot-illustrations/08.webp", "images/projects/spot-illustrations/09.webp", "images/projects/spot-illustrations/10.webp"] },
     { id: "goslings-com", section: "design", title: "Goslings.com", client: "Goslings Rum", year: null, tags: ["uiux"], featured: true, order: 3, image: "images/projects/goslings-com/cover.webp?v=bb8f6f89", ratio: 1.542, video: "videos/goslings-com.mp4",
       images: ["images/projects/goslings-com/01.webp"] },

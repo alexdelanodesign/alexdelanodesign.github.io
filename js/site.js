@@ -4,6 +4,7 @@
 (function () {
   const SITE = window.SITE;
   const PAGES = { design: "design.html", film: "film.html", home: "index.html" };
+  const projectUrl = (p) => p.href || "project.html?p=" + encodeURIComponent(p.id);
 
   const icon = {
     arrowRight: '<svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg>',
@@ -89,7 +90,7 @@
       : p.video ? `<span class="card-video" aria-hidden="true">${play}Video coming soon</span>`
       : p.locked ? `<span class="card-video card-locked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Password protected</span>` : "";
     return `
-      <a class="card" href="${esc(p.href || "#" + p.id)}" aria-label="${esc(p.title)}, ${esc(p.client)}${p.locked ? ", password protected" : ""}">
+      <a class="card" href="${esc(projectUrl(p))}" aria-label="${esc(p.title)}, ${esc(p.client)}${p.locked ? ", password protected" : ""}">
         <div class="card-img${fit}" style="aspect-ratio:${fr}">${img}</div>
         <div class="card-cap">
           <div><p class="card-title">${esc(p.title)}</p><p class="card-client">${esc(p.client)}</p></div>
@@ -316,10 +317,61 @@
     }
   }
 
+
+  /* ---------- build a project page (project.html?p=<id>) ---------- */
+  function buildProject(app) {
+    const id = new URLSearchParams(location.search).get("p");
+    const p = SITE.projects.find((x) => x.id === id && !x.locked);
+    if (!p) { location.replace(PAGES.design); return; }
+    const sec = SITE.sections[p.section];
+    const tabLabel = (t) => (sec.tabs.find((x) => x.id === t) || { label: t }).label;
+    document.title = `${p.title} | Alex Delano`;
+
+    // gallery rows: p.rows lists image numbers per row (e.g. [[1],[6,7,8]]); default is one per row
+    const rows = p.rows || (p.images || []).map((_, i) => [i + 1]);
+    const media = (n) => `<img src="${esc(p.images[n - 1])}" alt="${esc(p.title)}, image ${n}" loading="lazy" decoding="async">`;
+    const video = p.video
+      ? `<div class="proj-row"><video src="${esc(p.video)}" autoplay muted loop playsinline controls preload="metadata" aria-label="${esc(p.title)} video"></video></div>` : "";
+    const gallery = video + rows.map((r) => `<div class="proj-row proj-row--${r.length}">${r.map(media).join("")}</div>`).join("");
+
+    // next project in the same section (featured order), wrapping around
+    const list = sortProjects(SITE.projects.filter((x) => x.section === p.section && !x.locked), "featured");
+    const next = list[(list.indexOf(list.find((x) => x.id === p.id)) + 1) % list.length];
+
+    const meta = [
+      ["Client", p.client],
+      ["Year", p.year || "—"],
+      ["Discipline", (p.tags || []).map(tabLabel).join(", ")],
+      p.credit ? ["Credit", p.credit] : null
+    ].filter(Boolean);
+
+    app.innerHTML = `
+      <div class="proj">
+        <div class="topline"></div>
+        <a class="home-link" href="${PAGES.home}" aria-label="Home">${icon.heart}</a>
+        <a class="email" href="mailto:${SITE.email}">${esc(SITE.email)}</a>
+        <main class="proj-main">
+          <a class="proj-back" href="${PAGES[p.section]}">${icon.arrowLeft}<span>${esc(sec.title)}</span></a>
+          <header class="proj-head">
+            <h1>${esc(p.title)}</h1>
+            <dl class="proj-meta">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+            ${p.summary ? `<div class="proj-summary">${p.summary.map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
+          </header>
+          <div class="proj-gallery">${gallery}</div>
+          ${next && next.id !== p.id ? `
+          <a class="proj-next" href="${esc(projectUrl(next))}">
+            <span class="proj-next-label">Next project</span>
+            <span class="proj-next-title">${esc(next.title)} ${icon.arrowRight}</span>
+          </a>` : ""}
+        </main>
+      </div>`;
+  }
+
   /* ---------- start ---------- */
   document.addEventListener("DOMContentLoaded", () => {
     const page = document.body.dataset.page;
     if (page === "home") initHome();
+    else if (page === "project") buildProject(document.getElementById("app"));
     else buildSection(document.getElementById("app"), page, false);
     initEgg();
   });
