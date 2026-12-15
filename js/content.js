@@ -70,7 +70,7 @@ window.SITE = {
       images: [] },
     { id: "design-days", section: "design", title: "Design Days", client: "FIS Global", year: null, tags: ["branding"], featured: true, order: 1, image: "images/projects/design-days/cover.webp",
       images: ["images/projects/design-days/01.webp", "images/projects/design-days/02.webp", "images/projects/design-days/03.webp", "images/projects/design-days/04.webp", "images/projects/design-days/05.webp", "images/projects/design-days/06.webp", "images/projects/design-days/07.webp"] },
-    { id: "spot-illustrations", section: "design", title: "Spot Illustrations", client: "FIS Global", credit: "Screen designs by Abbey Fitzgerald", year: null, tags: ["uiux"], featured: true, order: 2, image: "images/projects/spot-illustrations/cover.webp",
+    { id: "spot-illustrations", section: "design", title: "Spot + Hero Illustrations", client: "FIS Global", credit: "Screen designs by Abbey Fitzgerald", year: null, tags: ["uiux"], featured: true, order: 2, image: "images/projects/spot-illustrations/cover.webp",
       images: ["images/projects/spot-illustrations/01.webp", "images/projects/spot-illustrations/02.webp", "images/projects/spot-illustrations/03.webp", "images/projects/spot-illustrations/04.webp", "images/projects/spot-illustrations/05.webp", "images/projects/spot-illustrations/06.webp", "images/projects/spot-illustrations/07.webp", "images/projects/spot-illustrations/08.webp", "images/projects/spot-illustrations/09.webp", "images/projects/spot-illustrations/10.webp"] },
     { id: "goslings-com", section: "design", title: "Goslings.com", client: "Goslings Rum", year: null, tags: ["uiux"], featured: true, order: 3, image: "", video: true,
       images: [] },
