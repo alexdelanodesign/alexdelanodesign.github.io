@@ -16,6 +16,8 @@
      images    every image for the project page, in order
      video     path to the project video, or true if the video is still to come
      credit    collaborator credit to show on the project page
+     locked    true = password-protected project (card shows a lock, links to href)
+     href      page the card opens (defaults to #id until project pages exist)
    ============================================================= */
 
 window.SITE = {
@@ -64,6 +66,8 @@ window.SITE = {
   // video: "videos/x.mp4" = has a video; video: true = video still to come.
   projects: [
     // ---------- DESIGN ----------
+    { id: "tempo", section: "design", title: "Tempo Design System", client: "FIS Global", year: 2026, tags: ["branding"], featured: false, image: "", locked: true, href: "tempo.html",
+      images: [] },
     { id: "design-days", section: "design", title: "Design Days", client: "FIS Global", year: null, tags: ["branding"], featured: true, order: 1, image: "images/projects/design-days/cover.webp",
       images: ["images/projects/design-days/01.webp", "images/projects/design-days/02.webp", "images/projects/design-days/03.webp", "images/projects/design-days/04.webp", "images/projects/design-days/05.webp", "images/projects/design-days/06.webp", "images/projects/design-days/07.webp"] },
     { id: "spot-illustrations", section: "design", title: "Spot Illustrations", client: "FIS Global", credit: "Screen designs by Abbey Fitzgerald", year: null, tags: ["uiux"], featured: true, order: 2, image: "images/projects/spot-illustrations/cover.webp",

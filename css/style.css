@@ -203,6 +203,7 @@ p, h1, h2 { margin: 0; }
 .card-img { position: relative; }
 .card-play { position: absolute; left: 16px; bottom: 16px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--pink-strong); display: grid; place-items: center; }
 .card-play svg { width: 22px; height: 22px; margin-left: 2px; }
+.card-locked { color: var(--ink); }
 .card-video svg { width: 44px; height: 44px; color: var(--pink-strong); }
 .card-cap { display: flex; justify-content: space-between; align-items: flex-start; padding-top: 20px; gap: 16px; }
 .card-title { font-size: clamp(20px, 2.08vw, 30px); line-height: 1.2; }
