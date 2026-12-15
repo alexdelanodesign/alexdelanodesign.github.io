@@ -74,7 +74,12 @@
       </div>`;
   }
 
+  // card frames follow each cover's own shape, within limits so nothing gets extreme
+  const MIN_R = 0.62, MAX_R = 1.9;
+  const frameRatio = (p) => Math.min(MAX_R, Math.max(MIN_R, p.ratio || 0.8));
+
   function cardMarkup(p) {
+    const r = p.ratio || 0.8, fr = frameRatio(p), fit = r !== fr ? " card-img--contain" : "";
     const play = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
     const img = p.image
       ? `<img src="${esc(p.image)}" alt="" loading="lazy" decoding="async">${p.video ? `<span class="card-play" aria-hidden="true">${play}</span>` : ""}`
@@ -82,7 +87,7 @@
       : p.locked ? `<span class="card-video card-locked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Password protected</span>` : "";
     return `
       <a class="card" href="${esc(p.href || "#" + p.id)}" aria-label="${esc(p.title)}, ${esc(p.client)}${p.locked ? ", password protected" : ""}">
-        <div class="card-img">${img}</div>
+        <div class="card-img${fit}" style="aspect-ratio:${fr}">${img}</div>
         <div class="card-cap">
           <div><p class="card-title">${esc(p.title)}</p><p class="card-client">${esc(p.client)}</p></div>
           <span class="card-go">${icon.arrowRight}</span>
@@ -108,8 +113,17 @@
     list = sortProjects(list, mode);
     const grid = root.querySelector(".grid");
     if (!list.length) { grid.innerHTML = '<p class="empty">Nothing here yet.</p>'; return; }
-    const cols = [[], []];
-    list.forEach((p, i) => cols[i % 2].push(cardMarkup(p)));
+    // 3 columns on wide screens, 2 on medium, 1 on phones
+    const n = window.matchMedia("(max-width: 820px)").matches ? 1 : window.matchMedia("(max-width: 1180px)").matches ? 2 : 3;
+    grid.style.setProperty("--cols", n);
+    // masonry: each card goes into the currently shortest column, so columns stay balanced
+    const cols = Array.from({ length: n }, () => []);
+    const heights = Array(n).fill(0);
+    list.forEach((p) => {
+      const c = heights.indexOf(Math.min(...heights));
+      cols[c].push(cardMarkup(p));
+      heights[c] += 1 / frameRatio(p) + 0.25;   // image height + caption, in column widths
+    });
     grid.innerHTML = cols.map((c) => `<div class="col">${c.join("")}</div>`).join("");
   }
 
@@ -118,6 +132,8 @@
     const root = container.querySelector(".cat");
     const state = { tab: "all", sort: "featured" };
     renderGrid(root, key, state.tab, state.sort);
+    ["(max-width: 820px)", "(max-width: 1180px)"].forEach((q) =>
+      window.matchMedia(q).addEventListener("change", () => renderGrid(root, key, state.tab, state.sort)));
     if (preview) return root;
 
     root.querySelectorAll(".tab").forEach((btn) =>
