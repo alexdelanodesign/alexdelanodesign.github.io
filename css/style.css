@@ -223,9 +223,8 @@ p, h1, h2 { margin: 0; }
 .side--left { left: 0; width: var(--gutter-left); }
 .side--right { right: 0; width: var(--gutter-right); }
 .side.is-current { color: var(--pink-strong); font-weight: 700; pointer-events: none; }
-/* the other section's label sits beside its pull tab */
-.side--right.has-pull { padding-right: 42px; }
-.side--left.has-pull { padding-left: 42px; }
+/* the other section's label lives on its pull tab, so the gutter shows none */
+.side.has-pull .vlabel { visibility: hidden; }
 .side:hover .vlabel { color: var(--pink-strong); }
 
 .home-link {
@@ -237,14 +236,18 @@ p, h1, h2 { margin: 0; }
 
 /* pull tab on the window edge + the panel that slides in behind it */
 .pull {
-  position: fixed; top: 50%; margin-top: -42px; z-index: 9;
-  background: #efefeb; box-shadow: 0 2px 14px rgba(45,45,42,.10);
+  position: fixed; top: 50%; transform: translateY(-50%); z-index: 9;
+  width: 46px; height: auto; margin-top: 0; padding: 20px 0 16px;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  background: #efefeb; color: var(--ink); box-shadow: 0 2px 14px rgba(45,45,42,.10);
   transition: right var(--slide) var(--ease), left var(--slide) var(--ease), background 200ms;
 }
-.pull--right { right: 0; }
-.pull--left { left: 0; }
+.pull--right { right: 0; border-radius: 26px 0 0 26px; padding-left: 4px; }
+.pull--left { left: 0; border-radius: 0 26px 26px 0; padding-right: 4px; }
+.pull .vlabel { font-size: 12px; letter-spacing: .08em; }
+.pull .arrow-icon { color: var(--pink-strong); width: 22px; height: 22px; transition: transform 250ms var(--ease); }
 .pull:hover, .pull:focus-visible { background: #e6e6e1; }
-.pull .arrow-icon { transition: transform 250ms var(--ease); }
+.pull:hover .vlabel { color: var(--pink-strong); }
 .pull--right:hover .arrow-icon { transform: translateX(-3px); }
 .pull--left:hover .arrow-icon { transform: translateX(3px); }
 .peek {
@@ -258,7 +261,7 @@ p, h1, h2 { margin: 0; }
 /* both previews open on the start of the other page, so its title is what you see first */
 .peek--right .peek-inner { left: 0; }   /* slides in with the panel's edge */
 .peek--left .peek-inner { left: 0; }    /* revealed in place */
-.is-peeking .side.has-pull .vlabel { color: var(--pink-strong); }
+.is-peeking .pull .vlabel { color: var(--pink-strong); }
 
 /* inside the home page preview, nav sticks to the panel, not the window */
 .is-preview .side { position: absolute; }

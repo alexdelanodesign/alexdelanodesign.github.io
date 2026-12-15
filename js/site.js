@@ -185,7 +185,9 @@
     tab.className = `pulltab pulltab--${edge} pull pull--${edge}`;
     tab.href = PAGES[other];
     tab.setAttribute("aria-label", other === "film" ? "Open Art + Film" : "Open Design");
-    tab.innerHTML = edge === "right" ? icon.arrowLeft : icon.arrowRight;
+    // label sits on the tab, above the arrow
+    tab.innerHTML = `<span class="vlabel${edge === "left" ? " vlabel--left" : ""}">${other === "film" ? "Art + Film" : "Design"}</span>`
+      + (edge === "right" ? icon.arrowLeft : icon.arrowRight);
     document.body.append(panel, tab);
 
     const label = root.querySelector(`.side--${edge}`);
